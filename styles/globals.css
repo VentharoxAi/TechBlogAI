@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-ink: #172033;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #f8fafc;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #fff;
+  }
+
+  body {
+    @apply bg-white text-slate-800 antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-slate-900;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  ::selection {
+    @apply bg-teal-100 text-teal-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal-600 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700;
+  }
+
+  .badge-ai { @apply badge bg-violet-50 text-violet-700; }
+  .badge-sqa { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-technology { @apply badge bg-blue-50 text-blue-700; }
+  .badge-news { @apply badge bg-amber-50 text-amber-700; }
+  .badge-tutorials { @apply badge bg-teal-50 text-teal-800; }
+  .badge-reviews { @apply badge bg-rose-50 text-rose-700; }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(24px, -32px) scale(1.05); }
+  66% { transform: translate(-16px, 16px) scale(.96); }
+}
+
+.animate-slideInDown {
+  animation: slideInDown .2s ease-out;
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.prose {
+  @apply text-slate-700;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  @apply text-slate-900;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.prose img {
+  @apply mx-auto rounded-xl;
+}
+
+.prose a {
+  @apply text-teal-700 underline decoration-teal-300 underline-offset-4 hover:text-teal-900;
+}
+
+.prose code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-teal-800;
+}
+
+.prose pre {
+  @apply overflow-x-auto rounded-xl bg-slate-950 text-slate-100;
+}
+
+.prose blockquote {
+  @apply rounded-r-lg border-l-4 border-teal-600 bg-teal-50 not-italic;
+}
+
+.admin-sidebar {
+  transition: transform .2s ease;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.4s ease-in-out infinite;
+  border-radius: .5rem;
+}
+
+@keyframes skeleton-loading {
+  to { background-position: -200% 0; }
+}
+
+.ad-slot {
+  @apply flex min-h-24 w-full items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 text-center text-sm text-slate-400;
+}
+
+.ql-toolbar {
+  @apply rounded-t-lg border-slate-300 bg-slate-50;
+}
+
+.ql-container {
+  @apply rounded-b-lg border-slate-300;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+}
+
+.ql-editor {
+  @apply min-h-96 p-4 leading-relaxed;
+}
+
+.ql-editor.ql-blank::before {
+  @apply text-slate-400;
+}
+
+.ql-toolbar button,
+.ql-toolbar button.ql-active,
+.ql-toolbar.ql-snow button:hover,
+.ql-toolbar.ql-snow button.ql-active,
+.ql-toolbar.ql-snow button:focus {
+  @apply outline-none;
+}
+
+.ql-snow .ql-stroke { @apply stroke-current; }
+.ql-snow .ql-fill { @apply fill-current; }
+.ql-toolbar.ql-snow .ql-formats { @apply mr-3; }
+.ql-toolbar.ql-snow button:hover,
+.ql-toolbar.ql-snow button.ql-active,
+.ql-toolbar.ql-snow button:focus { @apply text-slate-900; }
+.ql-toolbar.ql-snow .ql-picker-label { @apply text-slate-600; }
+.quill-editor-wrapper { @apply overflow-hidden rounded-lg border border-slate-300; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
